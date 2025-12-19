@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WCLN | World Cricket League Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-container">
+        <div class="logo">WCLN<span class="highlight">.Network</span></div>
+        <nav>
+            <button class="nav-btn active" onclick="showSection('home')">Home</button>
+            <button class="nav-btn" onclick="showSection('live')">Live Scores</button>
+            <button class="nav-btn" onclick="showSection('rankings')">Rankings</button>
+            <button class="nav-btn" onclick="showSection('series')">Series</button>
+        </nav>
+        <a href="https://www.facebook.com/share/1D8FcAHpU1/" target="_blank" class="login-btn">
+            <i class="fab fa-facebook"></i> Fan Page
+        </a>
+    </div>
+</header>
+
+<div class="match-strip">
+    <div class="container strip-container">
+        <div class="strip-item live">
+            <div class="strip-header">U19 Asia Cup • Semi Final</div>
+            <div class="strip-teams">
+                <span>SL U19</span> <span>--/--</span>
+            </div>
+            <div class="strip-teams">
+                <span>IND U19</span> <span>--/--</span>
+            </div>
+            <div class="strip-status">Toss Delayed (Rain)</div>
+        </div>
+        <div class="strip-item">
+            <div class="strip-header">1st T20I • Vizag</div>
+            <div class="strip-teams">
+                <span>IND W</span> <span>Dec 21</span>
+            </div>
+            <div class="strip-teams">
+                <span>SL W</span> <span>7:00 PM</span>
+            </div>
+            <div class="strip-status">Upcoming</div>
+        </div>
+    </div>
+</div>
+
+<div class="container main-layout">
+    
+    <main class="content-col">
+        
+        <div id="home" class="page-section">
+            <div class="featured-news">
+                <img src="https://wallpaperaccess.com/full/1088620.jpg" alt="Featured">
+                <div class="featured-text">
+                    <span class="tag">BREAKING</span>
+                    <h2>Dasun Shanaka Retained as T20 Captain</h2>
+                    <p>SLC confirms he will lead the side until the 2026 World Cup.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="live" class="page-section" style="display:none;">
+            <div class="section-title">Live Match Center</div>
+            <div class="score-card-large">
+                <div class="sc-header">
+                    <span>U19 Asia Cup 2025 • Semi Final</span>
+                    <span class="live-tag">LIVE</span>
+                </div>
+                <div class="sc-body">
+                    <div class="team-score-row">
+                        <div class="t-name"><img src="https://flagcdn.com/w40/lk.png"> Sri Lanka U19</div>
+                        <div class="t-runs">--/--</div>
+                    </div>
+                    <div class="team-score-row">
+                        <div class="t-name"><img src="https://flagcdn.com/w40/in.png"> India U19</div>
+                        <div class="t-runs">--/--</div>
+                    </div>
+                    <div class="sc-status">
+                        <i class="fas fa-umbrella"></i> Rain stopped. Inspection at 4:30 PM.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="rankings" class="page-section" style="display:none;">
+            <div class="section-title">ICC Rankings</div>
+            
+            <div class="tabs main-tabs">
+                <button class="tab active" onclick="switchCategory('teams')">Teams</button>
+                <button class="tab" onclick="switchCategory('batting')">Batting</button>
+                <button class="tab" onclick="switchCategory('bowling')">Bowling</button>
+            </div>
+
+            <div id="cat-teams" class="category-wrapper">
+                <div class="sub-tabs">
+                    <button class="sub-tab active" onclick="switchSubTab('teams', 'odi')">ODI</button>
+                    <button class="sub-tab" onclick="switchSubTab('teams', 't20')">T20I</button>
+                    <button class="sub-tab" onclick="switchSubTab('teams', 'test')">TEST</button>
+                </div>
+
+                <div id="teams-odi" class="rank-table-box">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Team</th><th>Rating</th><th>Points</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>India</td><td>121</td><td>5089</td></tr>
+                            <tr><td>2</td><td>New Zealand</td><td>113</td><td>4956</td></tr>
+                            <tr><td>3</td><td>Australia</td><td>109</td><td>4134</td></tr>
+                            <tr><td>4</td><td>Pakistan</td><td>105</td><td>4294</td></tr>
+                            <tr class="highlight"><td>5</td><td>Sri Lanka</td><td>100</td><td>4392</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="teams-t20" class="rank-table-box" style="display:none;">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Team</th><th>Rating</th><th>Points</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>India</td><td>272</td><td>19021</td></tr>
+                            <tr><td>2</td><td>Australia</td><td>267</td><td>11199</td></tr>
+                            <tr><td>3</td><td>England</td><td>258</td><td>11609</td></tr>
+                            <tr><td>4</td><td>New Zealand</td><td>251</td><td>13318</td></tr>
+                            <tr class="highlight"><td>8</td><td>Sri Lanka</td><td>228</td><td>10951</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="teams-test" class="rank-table-box" style="display:none;">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Team</th><th>Rating</th><th>Points</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Australia</td><td>124</td><td>3732</td></tr>
+                            <tr><td>2</td><td>South Africa</td><td>116</td><td>3581</td></tr>
+                            <tr><td>3</td><td>England</td><td>112</td><td>4469</td></tr>
+                            <tr><td>4</td><td>India</td><td>104</td><td>4064</td></tr>
+                            <tr class="highlight"><td>6</td><td>Sri Lanka</td><td>88</td><td>2364</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="cat-batting" class="category-wrapper" style="display:none;">
+                <div class="sub-tabs">
+                    <button class="sub-tab active" onclick="switchSubTab('batting', 'test')">TEST</button>
+                    <button class="sub-tab" onclick="switchSubTab('batting', 'odi')">ODI</button>
+                    <button class="sub-tab" onclick="switchSubTab('batting', 't20')">T20I</button>
+                </div>
+                
+                <div id="batting-test" class="rank-table-box">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Player</th><th>Team</th><th>Rating</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Joe Root</td><td>ENG</td><td>908</td></tr>
+                            <tr><td>2</td><td>Harry Brook</td><td>ENG</td><td>868</td></tr>
+                            <tr><td>3</td><td>Kane Williamson</td><td>NZ</td><td>850</td></tr>
+                            <tr><td>4</td><td>Steve Smith</td><td>AUS</td><td>816</td></tr>
+                            <tr class="highlight"><td>7</td><td>Kamindu Mendis</td><td>SL</td><td>781</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="batting-odi" class="rank-table-box" style="display:none;">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Player</th><th>Team</th><th>Rating</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Rohit Sharma</td><td>IND</td><td>781</td></tr>
+                            <tr><td>2</td><td>Virat Kohli</td><td>IND</td><td>773</td></tr>
+                            <tr><td>3</td><td>Daryl Mitchell</td><td>NZ</td><td>766</td></tr>
+                            <tr><td>4</td><td>Ibrahim Zadran</td><td>AFG</td><td>764</td></tr>
+                            <tr class="highlight"><td>9</td><td>Charith Asalanka</td><td>SL</td><td>690</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="batting-t20" class="rank-table-box" style="display:none;">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Player</th><th>Team</th><th>Rating</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Abhishek Sharma</td><td>IND</td><td>909</td></tr>
+                            <tr><td>2</td><td>Phil Salt</td><td>ENG</td><td>849</td></tr>
+                            <tr class="highlight"><td>3</td><td>Pathum Nissanka</td><td>SL</td><td>779</td></tr>
+                            <tr><td>4</td><td>Tilak Varma</td><td>IND</td><td>774</td></tr>
+                            <tr><td>5</td><td>Jos Buttler</td><td>ENG</td><td>770</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="cat-bowling" class="category-wrapper" style="display:none;">
+                <div class="sub-tabs">
+                    <button class="sub-tab active" onclick="switchSubTab('bowling', 'test')">TEST</button>
+                    <button class="sub-tab" onclick="switchSubTab('bowling', 'odi')">ODI</button>
+                    <button class="sub-tab" onclick="switchSubTab('bowling', 't20')">T20I</button>
+                </div>
+
+                <div id="bowling-test" class="rank-table-box">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Player</th><th>Team</th><th>Rating</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Jasprit Bumrah</td><td>IND</td><td>889</td></tr>
+                            <tr><td>2</td><td>Kagiso Rabada</td><td>SA</td><td>851</td></tr>
+                            <tr><td>3</td><td>Matt Henry</td><td>NZ</td><td>846</td></tr>
+                            <tr><td>4</td><td>Pat Cummins</td><td>AUS</td><td>838</td></tr>
+                            <tr class="highlight"><td>13</td><td>Prabath Jayasuriya</td><td>SL</td><td>693</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="bowling-odi" class="rank-table-box" style="display:none;">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Player</th><th>Team</th><th>Rating</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Keshav Maharaj</td><td>SA</td><td>687</td></tr>
+                            <tr class="highlight"><td>2</td><td>Maheesh Theekshana</td><td>SL</td><td>671</td></tr>
+                            <tr><td>3</td><td>Kuldeep Yadav</td><td>IND</td><td>650</td></tr>
+                            <tr><td>4</td><td>Bernard Scholtz</td><td>NAM</td><td>644</td></tr>
+                            <tr><td>5</td><td>Rashid Khan</td><td>AFG</td><td>640</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="bowling-t20" class="rank-table-box" style="display:none;">
+                    <table class="cric-table">
+                        <thead><tr><th>Pos</th><th>Player</th><th>Team</th><th>Rating</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Varun Chakravarthy</td><td>IND</td><td>818</td></tr>
+                            <tr><td>2</td><td>Adil Rashid</td><td>ENG</td><td>720</td></tr>
+                            <tr class="highlight"><td>3</td><td>Wanindu Hasaranga</td><td>SL</td><td>705</td></tr>
+                            <tr><td>4</td><td>Akeal Hosein</td><td>WI</td><td>698</td></tr>
+                            <tr><td>5</td><td>Rashid Khan</td><td>AFG</td><td>690</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <aside class="sidebar-col">
+        <div class="sidebar-widget">
+            <h3>Trending</h3>
+            <ul class="trend-list">
+                <li>1. Kamindu Mendis <span class="trend-up">▲</span></li>
+                <li>2. Jasprit Bumrah <span class="trend-flat">▬</span></li>
+                <li>3. Pathum Nissanka <span class="trend-up">▲</span></li>
+            </ul>
+        </div>
+    </aside>
+
+</div>
+
+<script>
+    // NAVIGATION
+    function showSection(id) {
+        document.querySelectorAll('.page-section').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).style.display = 'block';
+        event.target.classList.add('active');
+    }
+
+    // CATEGORY TABS
+    function switchCategory(cat) {
+        document.querySelectorAll('.category-wrapper').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.main-tabs .tab').forEach(el => el.classList.remove('active'));
+        document.getElementById('cat-' + cat).style.display = 'block';
+        event.target.classList.add('active');
+    }
+
+    // FORMAT TABS
+    function switchSubTab(cat, format) {
+        const wrapper = document.getElementById('cat-' + cat);
+        wrapper.querySelectorAll('.rank-table-box').forEach(el => el.style.display = 'none');
+        wrapper.querySelectorAll('.sub-tab').forEach(el => el.classList.remove('active'));
+        document.getElementById(cat + '-' + format).style.display = 'block';
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
