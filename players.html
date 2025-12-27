@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Players | WCLN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="brand">WCLN</div>
+    <ul>
+        <li><a href="index.html">Live</a></li>
+        <li><a href="tables.html">Rankings</a></li>
+        <li><a href="players.html" class="active">Players</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2>Search Players</h2>
+    <input type="text" id="player-input" placeholder="Enter player name (e.g. Babar Azam)">
+    <button class="search-btn" onclick="searchPlayer()">Search</button>
+    <div id="results" style="margin-top:20px;"></div>
+</div>
+
+<script src="players.js"></script>
+</body>
+</html>

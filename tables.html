@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rankings | WCLN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="brand">WCLN</div>
+    <ul>
+        <li><a href="index.html">Live</a></li>
+        <li><a href="tables.html" class="active">Rankings</a></li>
+        <li><a href="players.html">Players</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2>ICC Rankings</h2>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('teams')">Teams</button>
+        <button class="tab-btn" onclick="showTab('batting')">Batting</button>
+        <button class="tab-btn" onclick="showTab('bowling')">Bowling</button>
+    </div>
+
+    <div id="teams" class="rank-section">
+        <div class="card">
+            <h3>Men's ODI Team Rankings</h3>
+            <table id="odi-team-table">
+                <thead><tr><th>Pos</th><th>Team</th><th>Rating</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="batting" class="rank-section" style="display:none;">
+        <div class="card">
+            <h3>Men's ODI Batting Rankings</h3>
+            <table id="odi-bat-table">
+                <thead><tr><th>Pos</th><th>Player</th><th>Team</th><th>Rating</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="bowling" class="rank-section" style="display:none;">
+        <div class="card">
+            <h3>Men's ODI Bowling Rankings</h3>
+            <table id="odi-bowl-table">
+                <thead><tr><th>Pos</th><th>Player</th><th>Team</th><th>Rating</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="tables.js"></script>
+</body>
+</html>
